@@ -10,6 +10,7 @@ import { vectorTypes } from "./constants/vectorTypes.js";
 
 import { detectContentType } from "./functions/detectContentType.js";
 import { error } from "./functions/error.js";
+import { assertRemoteUrlAllowed, fetchRemoteImage } from "./functions/fetchRemoteImage.js";
 import { getExtension } from "./functions/getExtension.js";
 import { getHash } from "./functions/getHash.js";
 import { getMaxAge } from "./functions/getMaxAge.js";
@@ -80,15 +81,7 @@ export const createRequestHandler =
         
         // Normalize URL for consistent caching
         url = targetUrl.toString();
-        const hostname = targetUrl.hostname;
-
-        // Check domain permissions in one step
-        const remoteDomainAllowed = !mergedConfig.remoteDomains || 
-                                    mergedConfig.remoteDomains.includes(hostname);
-        
-        if (!remoteDomainAllowed) {
-          throw error(403, "not allowed to optimize");
-        }
+        assertRemoteUrlAllowed(targetUrl, mergedConfig.remoteDomains);
 
         // Check referer permissions if in production
         if (process.env.NODE_ENV === "production" && mergedConfig.allowedDomains) {
@@ -122,8 +115,8 @@ export const createRequestHandler =
           targetContentType = "";
         }
 
-        // Generate cache key once
-        const cacheKeys = [url, width, quality, targetContentType];
+        // Skip cached images from before outbound destination validation.
+        const cacheKeys = ["public-fetch-v1", url, width, quality, targetContentType];
 
         // Try to get cached response first
         const cacheResponse = await cache.read<Omit<ResponsePayload, "buffer"> & { buffer: { type: "Buffer", data: number[] } }>(cacheKeys);
@@ -151,10 +144,11 @@ export const createRequestHandler =
         }
 
         // Need to fetch and process the image
-        const fetchedImage = await fetch(url);
+        const fetchedImage = await fetchRemoteImage(targetUrl, mergedConfig.remoteDomains);
         
         // Handle fetch errors
         if (!fetchedImage.ok) {
+          await fetchedImage.body?.cancel();
           throw error(fetchedImage.status, `upstream error: ${fetchedImage.statusText}`);
         }
         

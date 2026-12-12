@@ -25,11 +25,9 @@ const handler = createRequestHandler({
 
 `string[] | undefined`
 
-List of domains that API will be allowed to optimize. Defaults to _unset_
+The hostnames the image handler may fetch. When set, the initial URL and every redirect must match a hostname in this list. The handler follows up to five redirects.
 
-From example above, `remoteDomains: ['httpmemes.netlify.app']` means that API will only be allowed to optimize images that served from `httpmemes.netlify.app`.
-
-Unset this option will tell API to optimize **all images** from **everywhere**
+By default the list is unset, so public HTTP and HTTPS hosts are allowed. Private, loopback, link-local, and other non-public IP addresses are blocked even when the hostname appears in `remoteDomains`.
 
 ## allowedDomains
 
