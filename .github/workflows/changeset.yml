@@ -6,7 +6,6 @@ on:
 
 concurrency:
   group: changeset
-  cancel-in-progress: true
 
 jobs:
   changeset:
@@ -15,19 +14,21 @@ jobs:
     permissions:
       id-token: write
       contents: write
-      packages: write
       pull-requests: write
-      issues: read
     steps:
       - name: checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: pnpm
         uses: pnpm/action-setup@v4
       - name: node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '>=22.22.2 <23'
           cache: pnpm
+      - name: Set up npm for trusted publishing
+        run: npm install --global npm@11.21.1
       - name: install
         run: pnpm install
       - name: build
@@ -36,8 +37,7 @@ jobs:
         id: changesets
         uses: changesets/action@v1
         with:
-          publish: pnpm changeset publish
+          publish: pnpm run release:publish
+          github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+          NPM_CONFIG_PROVENANCE: 'true'

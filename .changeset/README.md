@@ -6,3 +6,9 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/main/docs/common-questions.md)
+
+## npm publishing
+
+Changesets opens a version PR. After it merges, the `changeset.yml` workflow uses Monoship to publish missing versions from `packages/*` and then creates the corresponding Git tags and GitHub releases.
+
+For each public `@urami` package, authorize `rayriffy/urami` and the `changeset.yml` workflow as an [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/#for-github-actions). Enable `npm publish` and leave the environment field blank. The workflow uses OIDC for npm authentication.

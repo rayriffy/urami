@@ -2,11 +2,13 @@
   "name": "urami",
   "private": true,
   "packageManager": "pnpm@10.5.2",
+  "workspaces": ["packages/*"],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --filter=@urami/docs",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "release:publish": "npx --yes monoship@2.4.0 && changeset tag"
   },
   "devDependencies": {
     "@changesets/cli": "^2.28.1",
