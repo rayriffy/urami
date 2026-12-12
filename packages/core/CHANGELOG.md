@@ -1,5 +1,11 @@
 # @urami/core
 
+## 2.0.2
+
+### Patch Changes
+
+- 8eee055: Apply the remote image allowlist to redirects and block connections to non-public destinations.
+
 ## 2.0.1
 
 ### Patch Changes

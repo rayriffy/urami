@@ -1,5 +1,11 @@
 # @urami/types
 
+## 2.0.1
+
+### Patch Changes
+
+- 2009f6d: Release a patch version as part of the npm trusted publishing rollout.
+
 ## 2.0.0
 
 ### Major Changes

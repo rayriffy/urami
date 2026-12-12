@@ -1,5 +1,15 @@
 # @urami/astro
 
+## 2.0.2
+
+### Patch Changes
+
+- Updated dependencies [8eee055]
+- Updated dependencies [2009f6d]
+  - @urami/core@2.0.2
+  - @urami/types@2.0.1
+  - @urami/utils@2.0.1
+
 ## 2.0.1
 
 ### Patch Changes
